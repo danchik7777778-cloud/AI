@@ -6,11 +6,11 @@ data = datasets.load_iris()
 X = torch.tensor(data["data"])
 y = torch.tensor(data["target"])
 model = torch.nn.Sequential(
-    torch.nn.Linear(4, 16),
+    torch.nn.Linear(4, 20),
     torch.nn.ReLU(),
-    torch.nn.Linear(16, 16),
+    torch.nn.Linear(20, 20),
     torch.nn.ReLU(),
-    torch.nn.Linear(16, 3),
+    torch.nn.Linear(20, 3),
     torch.nn.LogSoftmax(dim=1),
 )
 
@@ -19,7 +19,7 @@ from IPython.display import clear_output
 import matplotlib.pyplot as plt
 %matplotlib inline
 
-num_epochs = 1200
+num_epochs = 1500
 
 optimizer = torch.optim.SGD(model.parameters(), lr = 0.01)
 
