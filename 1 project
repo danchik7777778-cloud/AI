@@ -1,0 +1,50 @@
+import sklearn
+from sklearn import datasets
+from collections import OrderedDict
+
+data = datasets.load_iris()
+X = torch.tensor(data["data"])
+y = torch.tensor(data["target"])
+model = torch.nn.Sequential(
+    torch.nn.Linear(4, 16),
+    torch.nn.ReLU(),
+    torch.nn.Linear(16, 16),
+    torch.nn.ReLU(),
+    torch.nn.Linear(16, 3),
+    torch.nn.LogSoftmax(dim=1),
+)
+
+model = model.to(dtype=X.dtype)
+from IPython.display import clear_output
+import matplotlib.pyplot as plt
+%matplotlib inline
+
+num_epochs = 1200
+
+optimizer = torch.optim.SGD(model.parameters(), lr = 0.01)
+
+loss_fn = torch.nn.NLLLoss()
+
+losses = []
+
+for epoch in range(1, num_epochs + 1):
+    optimizer.zero_grad()
+    pred = model(X)
+    loss = loss_fn(pred, y)
+    loss.backward()
+    optimizer.step()
+    losses.append(loss.item())
+    if epoch % 100 == 0:
+        clear_output(True)
+        fig, ax = plt.subplots(figsize=(30, 10))
+        plt.title("График ошибки")
+        plt.plot(losses, ".-")
+        plt.xlabel("Итерация обучения")
+        plt.ylabel("Значение ошибки")
+        plt.yscale("log")
+        plt.grid()
+        plt.show()
+log_probs = model(test_data)
+pred_class_probs = log_probs.exp()
+pred_class = torch.argmax(log_probs, dim=1)
+print(to_list(pred_class))
